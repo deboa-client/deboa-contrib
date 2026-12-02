@@ -1,14 +1,6 @@
-[workspace]
-# Use the latest resolver available
-resolver = "3"
-# Include both parts of the library in the workspace
-members = [
-    "deboa-extras",
-    "deboa-fory",
-    "deboa-hickory"
-]
-
-[workspace.package]
+[package]
+name = "deboa-extras"
+version = "0.1.1"
 edition = "2024"
 authors = ["Rogerio Araújo <rogerio.araujo@gmail.com>"]
 repository = "https://github.com/ararog/deboa-contrib"
@@ -16,21 +8,80 @@ homepage = "https://github.com/ararog/deboa-contrib"
 readme = "README.md"
 license = "MIT OR Apache-2.0"
 rust-version = "1.88.0"
+description = "deboa extras (serialization, compression, websockets, streams, catchers (middleware) and sse support)."
+keywords = ["http", "serialization", "compression", "websockets", "sse"]
+publish = true
 
-[workspace.dependencies]
-deboa = { version = "0.1.5", default-features = false }
-deboa-extras = { path = "deboa-extras" }
-deboa-fory = { path = "deboa-fory" }
-http = { version = "1.5.0", default-features = false }
-http-body-util = { version = "0.1", default-features = false }
-hyper-body-utils = { version = "0.1" }
+[package.metadata.docs.rs]
+all-features = true
 
-[profile.test]
-lto = false
+[features]
+default = ["json", "xml", "msgpack", "sse", "utils", "hooks"]
+sse = ["dep:hyper-body-utils", "dep:hyper", "dep:bytes"]
+utils = []
 
-[profile.release]
-strip = true
-opt-level = "z"
-lto = true
-codegen-units = 1
-panic = "abort"
+# hooks
+hooks = ["redirect", "retry"]
+redirect = ["dep:deboa", "dep:tackle", "dep:log"]
+retry = ["dep:deboa", "dep:tackle", "dep:log"]
+
+# serialization
+serialization_all = ["json", "xml", "msgpack", "yaml", "flex", "cbor"]
+json = ["simd_json", "dep:serde", "dep:http", "dep:deboa"]
+xml = ["dep:serde-xml-rust", "dep:serde", "dep:http", "dep:deboa"]
+msgpack = ["dep:rmp-serde", "dep:serde", "dep:http", "dep:deboa"]
+yaml = [
+  "serde-saphyr/serialize",
+  "serde-saphyr/deserialize",
+  "dep:serde",
+  "dep:http",
+  "dep:deboa",
+]
+flex = ["dep:flexbuffers", "dep:serde", "dep:http", "dep:deboa"]
+cbor = ["ciborium/std", "dep:serde", "dep:http", "dep:deboa"]
+
+# compression
+compression_all = ["gzip", "brotli", "deflate"]
+brotli = ["dep:brotli", "dep:http", "dep:bytes", "dep:deboa"]
+deflate = ["flate2/rust_backend", "dep:http", "dep:bytes", "dep:deboa"]
+gzip = ["flate2/rust_backend", "dep:http", "dep:bytes", "dep:deboa"]
+
+simd_json = ["simd-json/serde_impl"]
+sonic_json = ["dep:sonic-rs"]
+
+[dependencies]
+brotli = { version = "9.0.0", optional = true, default-features = false }
+bytes = { version = "1.11.1", optional = true, default-features = false }
+ciborium = { version = "0.2.2", optional = true, default-features = false }
+deboa = { version = "0.1.5", optional = true }
+flate2 = { version = "1.1.9", optional = true, default-features = false }
+flexbuffers = { version = "25.12.19", optional = true, default-features = false }
+futures = { version = "0.3.34", default-features = false, features = ["std"] }
+http = { version = "1.6.0", optional = true }
+hyper = { version = "1.11.1", optional = true, default-features = false }
+hyper-body-utils = { version = "0.1.9", optional = true }
+log = { version = "0.4.33", optional = true, default-features = false }
+mime_typed = "0.1.7"
+pin-project-lite = "0.2.16"
+rmp-serde = { version = "1.3.0", optional = true, default-features = false }
+serde = { version = "1.0.217", features = [
+  "derive",
+], optional = true, default-features = false }
+serde-saphyr = { version = "2.0.0", optional = true }
+serde-xml-rust = { version = "0.6.0", optional = true, default-features = false }
+simd-json = { version = "0.19.0", optional = true, default-features = false }
+sonic-rs = { version = "0.5.6", optional = true, default-features = false }
+tackle = { version = "0.1.3", optional = true, default-features = false }
+thiserror = "2.0.17"
+url = "2.5.9"
+
+[dev-dependencies]
+caramelo = "0.1.5"
+deboa-tokio = { version = "0.1.4", default-features = false, features = [
+  "http2",
+  "rust-tls",
+  "default-rustls-provider",
+  "default-rustls-verifier",
+] }
+env_logger = "0.11.11"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }

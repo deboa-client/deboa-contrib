@@ -1,55 +1,71 @@
-# Deboa Contrib
+# Deboa Extras
 
-**deboa-contrib** contains crates with additional functionality for the deboa HTTP client.
+[![Crates.io downloads](https://img.shields.io/crates/d/deboa-extras)](https://crates.io/crates/deboa-extras) [![crates.io](https://img.shields.io/crates/v/deboa-extras?style=flat-square)](https://crates.io/crates/deboa-extras) [![Build Status](https://github.com/deboa-client/deboa-contrib/actions/workflows/rust.yml/badge.svg?event=push)](https://github.com/deboa-client/deboa-contrib/actions/workflows/rust.yml) ![Crates.io MSRV](https://img.shields.io/crates/msrv/deboa-extras) [![Documentation](https://docs.rs/deboa-extras/badge.svg)](https://docs.rs/deboa-extras/latest/deboa-extras) [![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/deboa-client/deboa-contrib/blob/main/LICENSE.md) [![codecov](https://codecov.io/gh/deboa-client/deboa-contrib/graph/badge.svg?token=T0HSBAPVSI)](https://codecov.io/gh/deboa-client/deboa-contrib)
+
+This crate provides additional features for Deboa like compression and serialization.
 
 ## Install
 
+Either run from command line:
+
+`cargo add deboa-extras`
+
+Or add to your `Cargo.toml`:
+
 ```toml
-deboa-extras = { version = "0.0.9" }
+deboa-extras = "0.0.1"
 ```
+
+## Features
+
+- `json` serialization
+- `msgpack` serialization
+- `xml` serialization
+- `sse` support
 
 ## Usage
 
-```rust
-use deboa::{
-    request::{DeboaRequest, FetchWith, get},
-    Result,
+### Serialization
+
+```rust, ignore
+use deboa::{Deboa, errors::DeboaError, request::post};
+use deboa_extras::http::serde::json::JsonBody;
+
+let client = Deboa::default();
+
+let data = Post {
+    id: 1,
+    title: "title".to_string(),
+    body: "body".to_string(),
+    user_id: 1,
 };
-use deboa_tokio::Client;
-use deboa_extras::serde::json::JsonBody;
 
-#[tokio::main]
-async fn main() -> Result<()> {
-  // Create a new Client instance, set timeouts, catches and protocol.
-  let client = Client::new();
+let response = post("https://jsonplaceholder.typicode.com/posts/1")?
+  .body_as(JsonBody, data)?
+  .send_with(client)
+  .await?;
 
-  let posts: Vec<Post> = get("https://jsonplaceholder.typicode.com/posts")?
-    .header(header::CONTENT_TYPE, "application/json")
-    .send_with(&client)
-    .await?
-    .body_as(JsonBody)
-    .await?;
-
-  println!("posts: {:#?}", posts);
-
-  Ok(())
-}
+println!("Response Status Code: {}", response.status());
 ```
 
-## Subcrates
+### SSE
 
-### [deboa-extras](https://github.com/deboa-client/deboa-contrib/tree/main/deboa-extras)
+```rust, ignore
+use deboa::{Deboa, Result};
+use deboa_extras::http::sse::response::{IntoEventStream};
 
-Pluggable compression/decompression, serializers, sse, websockets and catchers.
-All of them are optional. This is the place to contribute with your own pluggable features.
+let client = Deboa::default();
 
-### [deboa-fory](https://github.com/deboa-client/deboa-contrib/tree/main/deboa-fory)
+let response = client.execute("https://sse.dev/test").await?.into_event_stream();
 
-Data encoding and decoding using Apache Fory.
+// Poll events, until the connection is closed
+// please note that this is a blocking call
+while let Some(event) = response.next().await {
+    println!("event: {}", event);
+}
 
-### [deboa-hickory](https://github.com/deboa-client/deboa-contrib/tree/main/deboa-hickory)
-
-Data encoding and decoding using Apache Fory.
+println!("Connection closed");
+```
 
 ## License
 
