@@ -79,14 +79,14 @@ impl ToFile {
             .response
             .stream();
         while let Some(frame) = stream.next().await {
-            if let Ok(chunk) = frame {
-                if let Some(data) = chunk.data_ref() {
-                    if let Some(ref on_progress) = on_progress {
-                        on_progress(data.len() as u64);
-                    }
-                    if let Err(err) = file.write(data) {
-                        return Err(DeboaError::Io(IoError::File { message: err.to_string() }));
-                    }
+            if let Ok(chunk) = frame
+                && let Some(data) = chunk.data_ref()
+            {
+                if let Some(ref on_progress) = on_progress {
+                    on_progress(data.len() as u64);
+                }
+                if let Err(err) = file.write(data) {
+                    return Err(DeboaError::Io(IoError::File { message: err.to_string() }));
                 }
             }
         }
