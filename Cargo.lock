@@ -451,6 +451,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "deboa-h3"
+version = "0.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1077eed53485d5bf3f6121c734b08fbdb1ce5b0941a534c9b81880aee6640ba1"
+dependencies = [
+ "bytes",
+ "deboa",
+ "h3",
+ "h3-quinn",
+ "http",
+ "http-body-util",
+ "hyper-body-utils",
+]
+
+[[package]]
 name = "deboa-multipart"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -485,8 +500,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b3a27dbfbd487e07af9da31680df88f6aa7fbe01e17beec3918ab986e52ca170"
 dependencies = [
  "deboa",
+ "deboa-h3",
  "deboa-multipart",
  "deboa-tls",
+ "futures",
+ "h3",
+ "h3-quinn",
  "hashbrown 0.17.2",
  "http",
  "hyper",
