@@ -45,7 +45,12 @@ sonic_json = ["dep:sonic-rs"]
 [dependencies]
 bytes = { version = "1.11.1", optional = true, default-features = false }
 ciborium = { version = "0.2.2", optional = true, default-features = false }
-deboa = { version = "0.1.7", optional = true }
+deboa = { version = "0.1.7", optional = true, features = [
+  "brotli",
+  "deflate",
+  "zstd",
+  "gzip",
+] }
 flexbuffers = { version = "25.12.19", optional = true, default-features = false }
 futures = { version = "0.3.34", default-features = false, features = ["std"] }
 http = { version = "1.6.0", optional = true }
@@ -77,7 +82,7 @@ deboa-tokio = { version = "0.1.5", default-features = false, features = [
   "brotli",
   "deflate",
   "zstd",
-  "gzip"
+  "gzip",
 ] }
 env_logger = "0.11.11"
 tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
