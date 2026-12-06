@@ -13,14 +13,12 @@ Either run from command line:
 Or add to your `Cargo.toml`:
 
 ```toml
-deboa-extras = "0.0.1"
+deboa-extras = "0.1.2"
 ```
 
 ## Features
 
-- `json` serialization
-- `msgpack` serialization
-- `xml` serialization
+- `json`, `msgpack`, `xml` serialization
 - `sse` support
 
 ## Usage
