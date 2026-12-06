@@ -4,7 +4,6 @@ version = "0.1.1"
 edition = "2024"
 authors = ["Rogerio Araújo <rogerio.araujo@gmail.com>"]
 repository = "https://github.com/ararog/deboa-contrib"
-homepage = "https://github.com/ararog/deboa-contrib"
 readme = "README.md"
 license = "MIT OR Apache-2.0"
 rust-version = "1.88.0"
@@ -75,6 +74,10 @@ deboa-tokio = { version = "0.1.5", default-features = false, features = [
   "rust-tls",
   "default-rustls-provider",
   "default-rustls-verifier",
+  "brotli",
+  "deflate",
+  "zstd",
+  "gzip"
 ] }
 env_logger = "0.11.11"
 tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
