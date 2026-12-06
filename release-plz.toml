@@ -1,3 +1,2 @@
 [workspace]
-publish_all_features = false
 semver_check_features = [["default"]]
