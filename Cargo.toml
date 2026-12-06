@@ -40,21 +40,13 @@ yaml = [
 flex = ["dep:flexbuffers", "dep:serde", "dep:http", "dep:deboa"]
 cbor = ["ciborium/std", "dep:serde", "dep:http", "dep:deboa"]
 
-# compression
-compression_all = ["gzip", "brotli", "deflate"]
-brotli = ["dep:brotli", "dep:http", "dep:bytes", "dep:deboa"]
-deflate = ["flate2/rust_backend", "dep:http", "dep:bytes", "dep:deboa"]
-gzip = ["flate2/rust_backend", "dep:http", "dep:bytes", "dep:deboa"]
-
 simd_json = ["simd-json/serde_impl"]
 sonic_json = ["dep:sonic-rs"]
 
 [dependencies]
-brotli = { version = "9.0.0", optional = true, default-features = false }
 bytes = { version = "1.11.1", optional = true, default-features = false }
 ciborium = { version = "0.2.2", optional = true, default-features = false }
-deboa = { version = "0.1.5", optional = true }
-flate2 = { version = "1.1.9", optional = true, default-features = false }
+deboa = { version = "0.1.7", optional = true }
 flexbuffers = { version = "25.12.19", optional = true, default-features = false }
 futures = { version = "0.3.34", default-features = false, features = ["std"] }
 http = { version = "1.6.0", optional = true }
@@ -62,7 +54,7 @@ hyper = { version = "1.11.1", optional = true, default-features = false }
 hyper-body-utils = { version = "0.1.9", optional = true }
 log = { version = "0.4.33", optional = true, default-features = false }
 mime_typed = "0.1.7"
-pin-project-lite = "0.2.16"
+pin-project-lite = "0.2.19"
 rmp-serde = { version = "1.3.0", optional = true, default-features = false }
 serde = { version = "1.0.217", features = [
   "derive",
@@ -77,7 +69,7 @@ url = "2.5.9"
 
 [dev-dependencies]
 caramelo = "0.1.5"
-deboa-tokio = { version = "0.1.4", default-features = false, features = [
+deboa-tokio = { version = "0.1.5", default-features = false, features = [
   "http2",
   "http3",
   "rust-tls",
