@@ -4,6 +4,26 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE*"
+      - ".gitignore"
+      - ".gitattributes"
+      - ".editorconfig"
+      - ".vscode/**"
+      - ".idea/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
+      - ".github/FUNDING.yml"
+      - ".github/CODEOWNERS"
+      - ".github/workflows/audit.yml"
+      - ".github/workflows/code-coverage.yml"
+      - ".github/workflows/codeql.yml"
+      - ".github/workflows/dep_review.yml"
+      - ".github/workflows/release-plz.yml"
+      - ".github/workflows/unused.yml"
+      - ".github/workflows/zizmor.yml"
 
 jobs:
   # Release unpublished packages.
@@ -16,15 +36,15 @@ jobs:
     steps:
       - &checkout
         name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
       - &install-rust
         name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1
       - name: Run release-plz
-        uses: release-plz/action@v0.5
+        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b
         with:
           command: release
         env:
@@ -45,7 +65,7 @@ jobs:
       - *checkout
       - *install-rust
       - name: Run release-plz
-        uses: release-plz/action@v0.5
+        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b
         with:
           command: release-pr
         env:
